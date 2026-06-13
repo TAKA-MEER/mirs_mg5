@@ -12,7 +12,7 @@ def generate_launch_description():
     mirs_pkg = get_package_share_directory('mirs')
     nav2_bringup_pkg = get_package_share_directory('nav2_bringup')
     bt_pkg = get_package_share_directory('bt_pkg')
-    cone_detector_pkg = get_package_share_directory('cone_detector')
+    #cone_detector_pkg = get_package_share_directory('cone_detector')
 
     # --- 引数の定義 ---
     # 1. マップファイル (使わないがNav2の引数互換のため)

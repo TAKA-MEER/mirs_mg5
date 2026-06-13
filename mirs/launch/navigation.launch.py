@@ -4,6 +4,7 @@ from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
+from launch.actions import DeclareLaunchArgument
 
 def generate_launch_description():
 
@@ -14,8 +15,8 @@ def generate_launch_description():
     nav2_bringup_dir = get_package_share_directory('nav2_bringup')
 
     # --- 引数の定義 ---
-    # マップファイルのデフォルトパス (パッケージ内の maps/my_mirs_map.yaml)
-    default_map_path = os.path.join(mirs_share_dir, 'maps', 'my_mirs_map.yaml')
+    # マップファイルのデフォルトパス (パッケージ内の maps/umai_map.yaml)
+    default_map_path = os.path.join(mirs_share_dir, 'maps', 'rouka7.yaml')
     
     map_yaml_file = DeclareLaunchArgument(
         'map',

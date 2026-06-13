@@ -96,7 +96,7 @@ private:
         odom_msg.pose.pose.orientation.z = q.z();
         odom_msg.pose.pose.orientation.w = q.w();
 
-        odom_msg.child_frame_id = "base_link";
+        odom_msg.child_frame_id = "base_footprint";
 
         // 速度を設定（今回は仮で0としていますが、実際はエンコーダの変化量から計算します）
         odom_msg.twist.twist.linear.x = delta_distance / 0.05;  // 0.1秒周期なので0.1で割る
@@ -109,7 +109,7 @@ private:
         geometry_msgs::msg::TransformStamped odom_tf;
         odom_tf.header.stamp = this->get_clock()->now();
         odom_tf.header.frame_id = "odom";
-        odom_tf.child_frame_id = "base_link";
+        odom_tf.child_frame_id = "base_footprint";
 
         odom_tf.transform.translation.x = x_;
         odom_tf.transform.translation.y = y_;

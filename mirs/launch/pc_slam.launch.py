@@ -26,10 +26,8 @@ def generate_launch_description():
     slam_config_file = LaunchConfiguration('slam_config_file')
     declare_arg_slam_config_file = DeclareLaunchArgument(
         'slam_config_file',
-        # install フォルダではなく、src フォルダのファイルを直接指定する
-        default_value=os.path.join(
-            '/home/sawara/mirs_ws/src/mirs_mg5/mirs/config', # あなたの環境の絶対パス
-            'slam_toolbox_config.yaml'),
+        # 開発中のため src フォルダ内の設定ファイルを直接指定（saku環境用）
+        default_value='/home/saku/2502_ws/src/mirs_mg5/mirs/config/slam_toolbox_config.yaml',
         description='The full path to the config file for SLAM')
 
     # slam_toolbox ノードの定義

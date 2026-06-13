@@ -109,14 +109,15 @@ def generate_launch_description():
     )
 
     # Global EKF (map -> odom)
-    ekf_node_global = Node(
-        package='robot_localization',
-        executable='ekf_node',
-        name='ekf_filter_node_global',
-        output='screen',
-        parameters=[ekf_global_config_path, {'use_sim_time': LaunchConfiguration('use_sim_time')}],
-        remappings=[('/odometry/filtered', '/odometry/global')]
-    )
+    # AMCLがmap->odomのTFを出すため、こちらは停止する（TF競合回避）
+    # ekf_node_global = Node(
+    #     package='robot_localization',
+    #     executable='ekf_node',
+    #     name='ekf_filter_node_global',
+    #     output='screen',
+    #     parameters=[ekf_global_config_path, {'use_sim_time': LaunchConfiguration('use_sim_time')}],
+    #     remappings=[('/odometry/filtered', '/odometry/global')]
+    # )
 
     # --- 起動リストの作成 ---
     ld = LaunchDescription()
@@ -135,6 +136,6 @@ def generate_launch_description():
     
     # ★追加: EKFを起動リストに追加
     ld.add_action(ekf_node_local)
-    ld.add_action(ekf_node_global)
+    # ld.add_action(ekf_node_global)
 
     return ld
